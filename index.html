@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>発達特性くわしくセルフチェック｜ADHD・ASDの傾向をグラデーションで知る</title>
+<meta name="description" content="DSM-5-TR・Vanderbilt評価尺度・M-CHAT・AAPガイドラインを参考に構成した、ADHD/ASDのくわしいセルフチェック。白か黒かではなくグラデーション（連続体）として傾向を見ながら、グレーゾーンの自己理解・他者理解を深め、生きづらさを小さくするヒントを得られます。診断ではありません。" />
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap');
+
+:root {
+  --ink:#1A1A1A; --ink-2:#444444; --ink-3:#888888;
+  --bg:#FFFFFF; --bg-2:#F5F5F5; --white:#FFFFFF;
+  --navy:#1C3357; --navy-2:#2A4A7A; --dark:#141E2E;
+  --border:#DCD7CB; --border-2:#ECE7DC;
+  --cta:#EFAF3A; --cta-2:#E29F25; --cta-ink:#3A2A05;
+  --coral:#D86E45; --tint:#E8EFEC; --mark:#F5D78F;
+  /* 段階色（意味のある段階色＝意図的な例外） */
+  --spectrum:linear-gradient(90deg,#EAF0F7 0%,#AEC2DC 34%,#5E7BA6 66%,#1C3357 100%);
+  --s-low:#EAB94B; --s-mid:#D8853F; --s-high:#C2543A;
+  --font-serif:'Noto Serif JP','Georgia',serif;
+  --font-sans:'Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-sans); line-height: 1.8; -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 680px; margin: 0 auto; padding: 0 20px; }
+.section { padding: 46px 0; }
+.section.alt { background: var(--bg-2); }
+em, strong { font-style: normal; font-weight: 700; color: var(--ink); }
+
+.hero-band { background: var(--navy); padding: 38px 0 34px; }
+.hero-band .overline { font-family: var(--font-sans); font-weight: 700; font-size: 0.68rem; letter-spacing: 0.18em; color: var(--cta); margin-bottom: 14px; }
+.hero-band h1 { color:#fff; font-family:var(--font-serif); font-weight:700; font-size: clamp(1.5rem,5vw,2.25rem); line-height:1.55; margin: 0 0 16px; }
+.hero-band h1 em { color: var(--cta); }
+.hero-band p { color: #D9E1EC; font-size: 0.96rem; line-height: 2.0; margin: 0; }
+
+.block-label { font-family: var(--font-sans); font-weight: 700; font-size: 0.68rem; letter-spacing: 0.16em; color: var(--cta-2); margin: 0 0 10px; }
+h2.head { font-family: var(--font-serif); font-weight: 700; font-size: clamp(1.35rem,4.2vw,1.8rem); line-height: 1.5; margin: 0 0 18px; }
+h3.sub { font-family: var(--font-serif); font-weight: 700; font-size: clamp(1.1rem,3.4vw,1.35rem); margin: 0 0 12px; line-height: 1.55; }
+p.lead { font-size: 1.0rem; line-height: 2.1; color: var(--ink-2); }
+.lead-highlight { text-align:center; font-family:var(--font-serif); font-weight:700; font-size: clamp(1.25rem,4vw,1.7rem); line-height:1.9; margin: 26px 0; }
+.lead-highlight span { background: linear-gradient(transparent 62%, var(--mark) 62%); padding:0 4px; }
+
+.card { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 24px 26px; margin: 18px 0; box-shadow: 0 6px 24px rgba(40,28,20,0.05); }
+.card.note { background: var(--tint); border-color: var(--navy-2); }
+.card .ttl { font-family: var(--font-serif); font-weight: 700; font-size: 1.08rem; margin: 0 0 10px; }
+
+.env-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 22px 0; }
+.env-card { border-radius: 12px; padding: 18px; text-align: center; }
+.env-card.fit { background: var(--tint); border: 1px solid var(--navy-2); }
+.env-card.unfit { background: #FDECEA; border: 1px solid var(--coral); }
+.env-card .e-ttl { font-family: var(--font-serif); font-weight: 700; font-size: 1.0rem; margin: 0 0 8px; }
+.env-card p { font-size: 0.86rem; line-height: 1.85; color: var(--ink-2); margin: 0; }
+
+.demo-spectrum { height: 16px; border-radius: 8px; background: var(--spectrum); margin: 18px 0 6px; }
+.demo-labels { display:flex; justify-content:space-between; font-size:0.74rem; font-weight:700; color: var(--ink-2); }
+
+.basis { display:flex; flex-wrap:wrap; gap:7px; margin: 14px 0 2px; }
+.basis span { font-size:0.72rem; font-weight:700; color: var(--ink-2); background: var(--white); border:1px solid var(--border); border-radius:100px; padding:4px 12px; }
+
+/* チェック本体 */
+.part-divider { margin: 38px 0 4px; padding-bottom: 8px; border-bottom: 2px solid var(--navy); }
+.part-divider .p-no { font-size:0.66rem; font-weight:700; letter-spacing:0.14em; color: var(--cta-2); }
+.part-divider .p-t { font-family: var(--font-serif); font-weight:700; font-size: clamp(1.15rem,3.6vw,1.45rem); }
+.part-divider .p-d { font-size: 0.84rem; color: var(--ink-3); margin-top: 2px; }
+
+.q-section { margin: 22px 0; }
+.q-section-head { display: flex; align-items: center; gap: 10px; background: var(--navy); color: #fff; border-radius: 8px; padding: 10px 16px; margin-bottom: 4px; flex-wrap: wrap; }
+.q-section-head .cond { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.06em; background: var(--cta); color: var(--cta-ink); border-radius: 100px; padding: 3px 9px; }
+.q-section-head .name { font-family: var(--font-serif); font-weight: 700; font-size: 1.0rem; }
+.q-hint { font-size: 0.8rem; color: var(--ink-3); margin: 0 2px 12px; }
+
+.q-item { padding: 15px 2px 17px; border-bottom: 1px solid var(--border-2); }
+.q-item:last-child { border-bottom: none; }
+.q-text { font-size: 0.97rem; line-height: 1.75; margin: 0 0 11px; color: var(--ink); }
+.q-text .num { color: var(--ink-3); font-weight: 700; margin-right: 8px; font-size: 0.82rem; }
+
+.scale { display: grid; gap: 7px; }
+.scale.n4 { grid-template-columns: repeat(4, 1fr); }
+.scale.n3 { grid-template-columns: repeat(3, 1fr); }
+.scale label { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; cursor: pointer; text-align: center; border: 1px solid var(--border); border-radius: 8px; padding: 9px 4px; font-size: 0.73rem; font-weight: 700; color: var(--ink-2); background: var(--white); transition: all 0.15s ease; line-height: 1.35; min-height: 62px; }
+.scale label:hover { border-color: var(--navy); }
+.scale input { position: absolute; opacity: 0; width: 0; height: 0; }
+.scale .dot { width: 15px; height: 15px; border-radius: 50%; border: 2px solid var(--border); background: var(--white); transition: all 0.15s ease; }
+.scale input:checked + .dot { border-color: var(--navy); background: var(--navy); }
+.scale input:checked ~ .lbl { color: var(--ink); }
+.scale label:has(input:checked) { border-color: var(--navy); background: var(--tint); }
+.scale input:focus-visible + .dot { outline: 2px solid var(--cta-2); outline-offset: 2px; }
+
+.progress-bar { position: sticky; top: 0; z-index: 20; background: var(--bg); padding: 12px 0 10px; border-bottom: 1px solid var(--border-2); }
+.progress-track { height: 8px; border-radius: 4px; background: var(--border-2); overflow: hidden; }
+.progress-fill { height: 100%; width: 0; background: var(--navy); transition: width 0.3s ease; }
+.progress-text { font-size: 0.76rem; font-weight: 700; color: var(--ink-2); margin-top: 6px; text-align: right; }
+
+.btn-primary { display: block; width: 100%; border: none; cursor: pointer; background: var(--cta); color: var(--cta-ink); font-family: var(--font-sans); font-weight: 700; font-size: clamp(1.05rem,3.4vw,1.25rem); border-radius: 4px; padding: 20px; margin: 26px 0 8px; transition: all 0.15s ease; }
+.btn-primary:hover { background: var(--cta-2); transform: translateY(-1px); }
+.btn-ghost { display: inline-block; border: 1px solid var(--border); background: var(--white); color: var(--ink-2); font-weight: 700; font-size: 0.85rem; border-radius: 100px; padding: 9px 20px; cursor: pointer; transition: all 0.15s ease; }
+.btn-ghost:hover { border-color: var(--navy); }
+.submit-warn { font-size: 0.8rem; color: var(--coral); font-weight: 700; text-align: center; margin: 8px 0 0; min-height: 1.2em; }
+
+#result { display: none; }
+.disclaimer { background: #FEF9E7; border: 1px solid #EAB94B; border-radius: 10px; padding: 16px 18px; font-size: 0.86rem; line-height: 1.85; color: #7A5800; }
+.disclaimer strong { color: #7A5800; }
+
+.gauge { margin: 26px 0 30px; }
+.gauge-name { display:flex; align-items:center; gap:10px; margin-bottom: 14px; flex-wrap:wrap; }
+.gauge-name .cond { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.06em; background: var(--navy); color:#fff; border-radius:100px; padding:3px 11px; }
+.gauge-name .t { font-family: var(--font-serif); font-weight: 700; font-size: 1.12rem; }
+.gauge-meter { position: relative; height: 58px; }
+.gauge-track { position: absolute; top: 16px; left: 0; right: 0; height: 16px; border-radius: 8px; background: var(--spectrum); }
+.gauge-zones { position: absolute; top: 16px; left: 0; right: 0; height: 16px; display: flex; }
+.gauge-zones span { flex: 1; border-right: 1px dashed rgba(255,255,255,0.55); }
+.gauge-zones span:last-child { border-right: none; }
+.gauge-pointer { position: absolute; top: 2px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; transition: left 0.8s cubic-bezier(.2,.8,.2,1); }
+.gauge-pointer .you { font-size: 0.66rem; font-weight: 700; color: var(--ink); white-space: nowrap; background:#fff; border:1px solid var(--navy); border-radius: 100px; padding: 1px 8px; margin-bottom: 3px; }
+.gauge-pointer .pin { width: 0; height: 0; border-left: 7px solid transparent; border-right: 7px solid transparent; border-top: 10px solid var(--navy); }
+.gauge-pct { position:absolute; top: 38px; transform: translateX(-50%); font-size: 0.74rem; font-weight:700; color: var(--navy); transition: left 0.8s cubic-bezier(.2,.8,.2,1); }
+.gauge-labels { display: flex; justify-content: space-between; margin-top: 6px; }
+.gauge-labels span { flex: 1; text-align: center; font-size: 0.68rem; font-weight: 700; color: var(--ink-2); line-height: 1.4; }
+.gauge-verdict { margin-top: 14px; font-family: var(--font-serif); font-weight: 700; font-size: 1.05rem; color: var(--ink); }
+.gauge-desc { margin-top: 6px; font-size: 0.92rem; line-height: 1.9; color: var(--ink-2); }
+
+/* 臨床的読み取りボックス */
+.readout { margin-top: 14px; border: 1px solid var(--border); border-left: 3px solid var(--navy); border-radius: 8px; background: var(--bg-2); padding: 14px 16px; }
+.readout .rh { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; color: var(--ink-3); margin-bottom: 8px; }
+.readout .row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 0.9rem; padding: 3px 0; }
+.readout .row .k { color: var(--ink-2); }
+.readout .row .v { font-weight: 700; color: var(--ink); white-space: nowrap; }
+.readout .row .v small { font-weight: 400; color: var(--ink-3); }
+.readout .verdict { margin-top: 8px; font-size: 0.9rem; font-weight: 700; color: var(--navy); line-height: 1.7; }
+
+.subbars { margin: 8px 0 2px; }
+.subbar { margin: 12px 0; }
+.subbar-head { display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 700; margin-bottom: 5px; }
+.subbar-head .pct { color: var(--navy); }
+.subbar-track { height: 10px; border-radius: 5px; background: var(--border-2); overflow: hidden; }
+.subbar-fill { height: 100%; width: 0; border-radius: 5px; background: var(--spectrum); transition: width 0.8s cubic-bezier(.2,.8,.2,1); }
+
+/* レベルピル（併存・影響） */
+.levelrow { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border-2); }
+.levelrow:last-child { border-bottom: none; }
+.levelrow .lname { font-size: 0.92rem; font-weight: 700; }
+.levelrow .ldesc { font-size: 0.8rem; color: var(--ink-3); font-weight: 400; }
+.pill { font-size: 0.76rem; font-weight: 700; border-radius: 100px; padding: 4px 13px; white-space: nowrap; }
+.pill.l0 { background: var(--tint); color: var(--navy); border: 1px solid var(--navy-2); }
+.pill.l1 { background: #FEF9E7; color: #7A5800; border: 1px solid var(--s-low); }
+.pill.l2 { background: #FEF0E6; color: #8A3A00; border: 1px solid var(--s-mid); }
+.pill.l3 { background: #FDECEA; color: #8B1A14; border: 1px solid var(--s-high); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.chip { background: var(--tint); border: 1px solid var(--navy-2); color: var(--ink); font-size: 0.84rem; font-weight: 700; border-radius: 100px; padding: 6px 14px; }
+ul.checklist { list-style: none; padding: 0; margin: 12px 0; }
+ul.checklist li { position: relative; padding: 6px 0 6px 28px; font-size: 0.94rem; line-height: 1.8; color: var(--ink-2); }
+ul.checklist li::before { content: '✓'; position: absolute; left: 0; top: 6px; color: var(--cta-2); font-weight: 900; font-size: 1.0rem; }
+ul.plain { padding-left: 1.1em; margin: 10px 0; }
+ul.plain li { font-size: 0.92rem; line-height: 1.9; color: var(--ink-2); margin-bottom: 4px; }
+
+.spell { display: grid; grid-template-columns: auto 1fr; gap: 8px 14px; margin: 14px 0; align-items: baseline; }
+.spell .k { font-family: var(--font-serif); font-weight: 700; color: var(--navy); }
+.spell .v { font-size: 0.9rem; color: var(--ink-2); }
+
+.consult { display: grid; gap: 10px; margin: 14px 0; }
+.consult-item { border: 1px solid var(--border); border-left: 3px solid var(--navy); border-radius: 8px; padding: 12px 16px; }
+.consult-item .ci-h { font-weight: 700; font-size: 0.9rem; margin-bottom: 4px; }
+.consult-item .ci-b { font-size: 0.86rem; color: var(--ink-2); line-height: 1.8; }
+
+.refs { font-size: 0.78rem; color: var(--ink-3); line-height: 1.85; }
+.refs h4 { font-size: 0.74rem; letter-spacing: 0.1em; color: var(--ink-2); margin: 0 0 8px; }
+footer { background: var(--dark); color: #B9C4D4; padding: 30px 0; font-size: 0.8rem; line-height: 1.9; }
+
+@media (max-width: 480px) {
+  .env-grid { grid-template-columns: 1fr; }
+  .scale label { font-size: 0.67rem; padding: 8px 2px; min-height: 68px; }
+  .card { padding: 20px 18px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+
+<header class="hero-band">
+  <div class="wrap">
+    <p class="overline">発達特性 くわしくセルフチェック ── ADHD / ASD</p>
+    <h1>あなたの特性を、<em>白か黒かではなく</em><br>「グラデーション」で見てみる</h1>
+    <p>うまくいかないことの背景には、生まれつきの脳の働き方（特性）が関わっていることがあります。これは診断ではありません。<em>自分を知り、生きづらさを小さくするためのきっかけ</em>として使ってください。</p>
+  </div>
+</header>
+
+<!-- 目的 -->
+<section class="section">
+  <div class="wrap">
+    <p class="block-label">このチェックの目的</p>
+    <h2 class="head">「ラベル」をつけるのは、<br>欠点を指摘するためではありません</h2>
+    <p class="lead">
+      ADHDやASDという言葉は、あなたを型にはめたり、欠点を並べたてるためのものではありません。
+      「自分がコミュニケーションでうまくいかないのは、もしかすると<em>こういう要因もあるのかもしれない</em>」——
+      そう気づくことで、自分を責めるのをやめ、工夫や対処の糸口が見えてきます。
+    </p>
+    <p class="lead">
+      知識を自分にあてはめてみることは<em>自己理解</em>に、同じ視点は身近な人を理解する<em>他者理解</em>につながります。
+      目的はただ一つ、<em>生きづらさを小さくする仕組みを一緒に考えること</em>です。
+    </p>
+    <div class="card note">
+      <p class="ttl">🌱 大切な考え方</p>
+      <p style="margin:0;font-size:0.94rem;line-height:1.95;">
+        それぞれの特性には<em>長所と短所の両面</em>があります。特性そのものが問題なのではなく、
+        「特性」と「まわりの環境」が合っているかどうかで、生きやすさは大きく変わります。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- スペクトラム -->
+<section class="section alt">
+  <div class="wrap">
+    <p class="block-label">前提：スペクトラム（連続体）という考え方</p>
+    <h2 class="head">はっきりした境界線はなく、<br>少しずつ変化しています</h2>
+    <p class="lead">
+      「スペクトラム」とは連続体という意味です。特性の強さは白か黒かに分かれるものではなく、
+      <em>なめらかな山の斜面のように</em>少しずつ変化しています。誰もがこの連続線上のどこかにいます。
+    </p>
+    <div class="demo-spectrum" aria-hidden="true"></div>
+    <div class="demo-labels"><span>特性は目立たない</span><span>グレーゾーン</span><span>特性が強い</span></div>
+    <p class="lead" style="margin-top:18px;">
+      だからこのチェックは「ある／なし」の2択ではなく、<em>4段階</em>で答えてもらい、
+      あなたの位置をグラデーション上に表示します。いわゆる<em>グレーゾーン</em>の人も、自分の傾向に気づけるようにするためです。
+    </p>
+    <div class="env-grid">
+      <div class="env-card fit"><p class="e-ttl">🙂 特性に合う環境</p><p>特性は目立ちにくく、自分らしく過ごせる。強みとして活きることも。</p></div>
+      <div class="env-card unfit"><p class="e-ttl">😣 特性に合わない環境</p><p>特性が目立ちやすく、生きづらさが大きくなりやすい。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- チェック本体 -->
+<section class="section">
+  <div class="wrap">
+    <p class="block-label">くわしいセルフチェック（全54問・約8分）</p>
+    <h2 class="head">最近6か月ごろの、<br>あなたの「いつもの状態」で答えてください</h2>
+    <p class="lead" style="font-size:0.92rem;">
+      自分自身について、または身近な人を思い浮かべて答えてもかまいません。正解はありません。良い・悪いで判断せず、直感で選んでください。
+    </p>
+    <div class="basis">
+      <span>DSM-5-TR</span><span>NICHQ Vanderbilt 評価尺度</span><span>M-CHAT-R/F の中核領域</span><span>AAP 診療ガイドライン</span><span>岡山市発達障害パンフレット</span>
+    </div>
+    <p class="lead" style="font-size:0.82rem;color:var(--ink-3);margin-top:6px;">
+      上記の評価尺度・ガイドラインを参考に項目を構成しています。本チェックはそれらの正式な検査そのものではなく、自己理解のための簡易版です。
+    </p>
+
+    <div class="progress-bar">
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="progress-text" id="progressText">0 / 54 問</div>
+    </div>
+
+    <form id="checkForm"></form>
+
+    <button class="btn-primary" id="submitBtn" type="button">結果を見る</button>
+    <p class="submit-warn" id="submitWarn"></p>
+  </div>
+</section>
+
+<!-- 結果 -->
+<section class="section alt" id="result">
+  <div class="wrap">
+    <p class="block-label">あなたの結果</p>
+    <h2 class="head">あなたの特性を<br>グラデーションで見ると…</h2>
+
+    <div class="disclaimer" style="margin-bottom:8px;">
+      <strong>⚠ これは医学的な診断ではありません。</strong>
+      DSM-5-TRやVanderbilt評価尺度などを参考にした<em>自己理解のための目安</em>です。診断は専門の医療機関でのみ可能です。
+      数値や「症状の数」は参考であり、これだけで診断・除外はできません。
+    </div>
+
+    <div id="gauges"></div>
+
+    <div class="card">
+      <p class="ttl">📊 領域ごとの傾向</p>
+      <p style="font-size:0.86rem;color:var(--ink-2);margin:0 0 6px;">同じADHD・ASDでも、どの領域が強いかは人それぞれです。</p>
+      <div class="subbars" id="subbars"></div>
+    </div>
+
+    <div class="card">
+      <p class="ttl">💭 生きづらさの背景にあるかもしれない状態</p>
+      <p style="font-size:0.86rem;color:var(--ink-2);margin:0 0 8px;">ADHD・ASDには、不安や気分の落ち込み、感情の波が伴いやすいことが知られています（Vanderbilt併存スクリーニング）。これらも生きづらさに関わります。</p>
+      <div id="comorbid"></div>
+    </div>
+
+    <div class="card">
+      <p class="ttl">🌗 いま、生活にどれくらい影響しているか</p>
+      <p style="font-size:0.86rem;color:var(--ink-2);margin:0 0 8px;">医学的な診断では「特性があること」だけでなく「生活に支障が出ていること」が重視されます。</p>
+      <div id="impairment"></div>
+      <p class="readout-note" id="impairNote" style="font-size:0.9rem;color:var(--ink-2);line-height:1.85;margin:12px 0 0;"></p>
+    </div>
+
+    <div class="card note">
+      <p class="ttl">🕰 経過について（DSMの考え方）</p>
+      <div id="courseNote" style="font-size:0.92rem;color:var(--ink-2);line-height:1.9;"></div>
+    </div>
+
+    <div class="card">
+      <p class="ttl">🧭 まとめ ── 今のあなたへ</p>
+      <div id="interpretation"></div>
+    </div>
+
+    <div class="card">
+      <p class="ttl">✨ 特性の裏側にある、あなたの強み</p>
+      <p style="font-size:0.9rem;color:var(--ink-2);margin:0 0 4px;">特性には必ず長所の面があります。あてはまった傾向から、活かせそうな強みを挙げます。</p>
+      <div class="chips" id="strengthChips"></div>
+    </div>
+
+    <div class="card">
+      <p class="ttl">🛠 自分でできる工夫</p>
+      <ul class="checklist">
+        <li><strong>自己理解を深める</strong>：できること・得意なこと、苦手なことを整理する</li>
+        <li><strong>得意を活かす</strong>：苦手で消耗するより、強みが活きる場面を増やす</li>
+        <li><strong>ミスは「起こる前提」で対策</strong>：置き場所を決める／タイマー・ToDo・付箋で見える化する</li>
+        <li><strong>環境を整える</strong>：音・人・刺激を減らし、集中を妨げるものを遠ざける</li>
+        <li><strong>ストレスと体調を管理する</strong>：疲れすぎる前に休む。睡眠・運動・食事を整える</li>
+        <li><strong>相談する</strong>：苦手なことは抱え込まず、周囲の力を借りる</li>
+      </ul>
+    </div>
+
+    <div class="card note">
+      <p class="ttl">🤝 周囲・他者理解のヒント（SPELLの原則）</p>
+      <p style="font-size:0.88rem;color:var(--ink-2);margin:0 0 8px;">英国自閉症協会が掲げる支援の原則。自分のためにも、身近な人を理解するためにも役立ちます。</p>
+      <div class="spell">
+        <span class="k">S</span><span class="v"><strong>tructure（構造）</strong>：見通しを持てるように、手順や予定を分かりやすく</span>
+        <span class="k">P</span><span class="v"><strong>ositive（肯定的）</strong>：できていることに目を向ける</span>
+        <span class="k">E</span><span class="v"><strong>mpathy（共感）</strong>：本人の感じ方に立って考える</span>
+        <span class="k">L</span><span class="v"><strong>ow Arousal（穏やか）</strong>：刺激を抑えた落ち着いた関わり</span>
+        <span class="k">L</span><span class="v"><strong>inks（つながり）</strong>：本人・家族・支援者がつながる</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="ttl">📞 こんなときは、専門家への相談を</p>
+      <ul class="plain">
+        <li>日常生活・仕事・学業でとても困ったことがある</li>
+        <li>人間関係での問題が繰り返し起こる</li>
+        <li>不安が強い、気分が落ち込んでいる状態が続く</li>
+        <li>眠れない、寝ても疲れが取れない状態が続く</li>
+      </ul>
+      <div class="consult">
+        <div class="consult-item"><div class="ci-h">診断を受けたい／薬を相談したい</div><div class="ci-b">かかりつけの医療機関・精神科・心療内科</div></div>
+        <div class="consult-item"><div class="ci-h">具体的な対策・支援を知りたい</div><div class="ci-b">発達障害者支援センター／保健所・保健センター／行政の障害福祉相談窓口</div></div>
+        <div class="consult-item"><div class="ci-h">仕事について相談したい</div><div class="ci-b">ハローワークの障害者就労相談窓口／障害者職業センター／就業・生活支援センター</div></div>
+        <div class="consult-item"><div class="ci-h">学校の困りごとを相談したい</div><div class="ci-b">教育センター／スクールカウンセラー・学生相談室／特別支援教育コーディネーター</div></div>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin:26px 0 6px;">
+      <button class="btn-ghost" type="button" onclick="location.reload()">↻ もう一度チェックする</button>
+    </div>
+
+    <div class="disclaimer" style="margin-top:18px;">
+      <strong>もう一度おことわり：</strong>このチェックは診断ではなく、自己理解のための目安です。
+      結果で自分や他者にレッテルを貼るのではなく、「だからこう工夫してみよう」という前向きな一歩につなげてください。
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="refs">
+      <h4>参考・引用</h4>
+      MSDマニュアル プロフェッショナル版「注意欠如多動症（ADHD）」（DSM-5-TR の診断基準を参照）<br>
+      NICHQ Vanderbilt Assessment Scales（American Academy of Pediatrics & NICHQ／Wolraich, M.L. による尺度を改変）── ADHD・併存症スクリーニングの項目構成と採点法の参考<br>
+      Robins DL, Fein D, Barton M. Modified Checklist for Autism in Toddlers, Revised with Follow-Up（M-CHAT-R/F, 2009）── ASD 中核領域の構成の参考<br>
+      AAP Clinical Practice Guideline: ADHD（2019）／Identification, Evaluation, and Management of Children With ASD（Pediatrics, 2020）<br>
+      岡山市発達障害専門医療機関等養成研修事業『いろんなかたち いろんなタイプ』（2024年11月発行）／ Kamio Y, et al. 2013. <em>Acta Psychiatrica Scandinavica</em> 128(1): 45–53.
+    </div>
+    <p style="margin-top:18px;color:#8595AB;">本サイトはセルフチェックを目的とした情報提供であり、医学的診断・治療を行うものではありません。各評価尺度の正式な実施・採点は、それぞれの権利者の規定に従ってください。</p>
+  </div>
+</footer>
+
+<script>
+// ── 回答スケール ──
+const FREQ = [ {v:0,label:'なし'}, {v:1,label:'ときどき'}, {v:2,label:'しばしば'}, {v:3,label:'非常に<br>多い'} ];        // 頻度（Vanderbilt: Never/Occasionally/Often/Very Often）
+const DEG  = [ {v:0,label:'あてはまらない'}, {v:1,label:'少し'}, {v:2,label:'かなり'}, {v:3,label:'とても'} ];           // あてはまり度
+const IMP  = [ {v:0,label:'問題ない'}, {v:1,label:'少し<br>困る'}, {v:2,label:'かなり<br>困る'}, {v:3,label:'とても<br>困る'} ]; // 機能障害
+const YN   = [ {v:'yes',label:'はい'}, {v:'no',label:'いいえ'}, {v:'unsure',label:'わからない'} ];                       // 経過の確認
+
+// ── パート構成（臨床根拠つき）──
+// scale: 回答尺度 / count: 症状カウント対象（v>=2を「該当」とみなす）か
+const PARTS = [
+  {
+    no:'PART 1', title:'ADHD ── 注意・行動の特性', desc:'DSM-5-TR / NICHQ Vanderbilt 評価尺度に準拠（各9項目）',
+    sections:[
+      { id:'adhd-inatt', group:'ADHD', cond:'ADHD', name:'不注意', scale:FREQ, sclass:'n4', count:true,
+        hint:'「しばしば／非常に多い」が6つ以上あると、不注意の目安域とされます。',
+        items:[
+          '細かいところまで注意が向かず、ケアレスミスをしやすい',
+          '物事に集中し続けるのが難しく、すぐに気がそれる',
+          '直接話しかけられても、聞いていないように見える（上の空になる）',
+          '指示や手順を最後までやり遂げられない（途中で別のことを始める）',
+          '作業や活動を、段取りよく順序立てるのが苦手',
+          'じっくり考え続ける必要がある作業を避けたい・先延ばしにする',
+          '必要なものをなくす（鍵・財布・書類・スマホなど）',
+          '周りの音や出来事で、すぐに気が散る',
+          '日々のやるべきこと・約束を忘れやすい',
+        ] },
+      { id:'adhd-hyper', group:'ADHD', cond:'ADHD', name:'多動性・衝動性', scale:FREQ, sclass:'n4', count:true,
+        hint:'「しばしば／非常に多い」が6つ以上あると、多動・衝動性の目安域とされます。',
+        items:[
+          '手足をそわそわ動かす、座っていてももぞもぞする',
+          '座っているべき場面で、席を立ちたくなる／実際に立ってしまう',
+          '内側がそわそわして、落ち着かず動き回りたくなる',
+          '静かに過ごす・ゆっくりくつろぐのが難しい',
+          'エンジンで動かされているように、動き続けてしまう',
+          'しゃべりすぎてしまうことがある',
+          '質問が終わる前に、つい答えてしまう',
+          '順番を待つのが苦手',
+          '人の会話や行動に割り込む・じゃまをしてしまう',
+        ] },
+    ]
+  },
+  {
+    no:'PART 2', title:'ASD ── 対人・コミュニケーションの特性', desc:'DSM-5 領域A／M-CHAT-R・パンフレットの社会的相互作用',
+    sections:[
+      { id:'asd-social', group:'ASD', cond:'ASD', name:'社会的コミュニケーション・相互作用', scale:DEG, sclass:'n4', count:true,
+        hint:'人との関わり方・気持ちのやり取りに関する項目です。',
+        items:[
+          '場の空気や雰囲気を読み取るのが難しい',
+          '雑談・世間話が苦手',
+          '人と適切な距離感で関わるのが難しい',
+          '冗談・皮肉・遠回しな言い方を、言葉どおりに受け取ってしまう',
+          '相手の表情や声色から、気持ちを察するのが苦手',
+          '会話のやり取り（交互に話す・話を合わせる）が一方的になりがち',
+          '話すとき、相手と視線を合わせるのが苦手・不自然になる',
+          '面白い・嬉しいと感じたことを、人と分かち合いたい気持ちが弱い（または伝え方が難しい）',
+          '友人や親しい関係を築き、続けていくのが難しい',
+        ] },
+    ]
+  },
+  {
+    no:'PART 3', title:'ASD ── こだわり・反復・感覚', desc:'DSM-5 領域B（限定的・反復的な行動／感覚）・パンフレット',
+    sections:[
+      { id:'asd-rigid', group:'ASD', cond:'ASD', name:'こだわり・想像力', scale:DEG, sclass:'n4', count:true,
+        hint:'同一性・変化・興味の幅・反復に関する項目です。',
+        items:[
+          'いつもと同じ手順・やり方にこだわる（変化が苦手）',
+          '急な予定変更や、予測できない状況で強く不安になる',
+          '興味・関心の対象が限られ、特定のことに強く没頭する',
+          'ルールや決まりを厳格に守りたい（融通がききにくい）',
+          '自分なりの決まった順序・やり方があり、崩れると落ち着かない',
+          '同じ動きや言葉を繰り返す、貧乏ゆすりや手・体の動きが出やすい',
+          '物事の全体像をつかむのに時間がかかる（細部にはよく気づく）',
+        ] },
+      { id:'asd-sensory', group:'ASD', cond:'ASD', name:'感覚（過敏・鈍感）', scale:DEG, sclass:'n4', count:true,
+        hint:'音・光・におい・手先など、感覚に関する項目です。',
+        items:[
+          '大きな音や人混み、騒がしい場所が苦手',
+          '騒がしい場所で、特定の人の声を聞き取るのが難しい',
+          '光・におい・味・肌ざわりに敏感、または鈍感',
+          '痛み・暑さ・寒さの感じ方が、人と違う（敏感／鈍感）',
+          '手先を使う細かい作業が、極端に苦手',
+        ] },
+    ]
+  },
+  {
+    no:'PART 4', title:'生きづらさの背景 ── 不安・気分・感情', desc:'NICHQ Vanderbilt 併存スクリーニング（不安・抑うつ・感情調整）',
+    sections:[
+      { id:'co-anx', group:'COMORBID', sub:'anxiety', cond:'併存', name:'不安', scale:FREQ, sclass:'n4', count:true,
+        hint:'', items:[
+          '不安や心配を感じやすい',
+          '失敗を恐れて、新しいことに挑戦するのをためらう',
+          '人目が気になり、恥ずかしさや緊張を感じやすい',
+        ] },
+      { id:'co-dep', group:'COMORBID', sub:'depression', cond:'併存', name:'気分の落ち込み', scale:FREQ, sclass:'n4', count:true,
+        hint:'', items:[
+          '自分には価値がない・人より劣っていると感じる',
+          '自分は一人ぼっちだ、誰にも必要とされていないと感じる',
+          '気分が沈み、悲しい・憂うつな状態が続く',
+        ] },
+      { id:'co-emo', group:'COMORBID', sub:'emotion', cond:'併存', name:'感情・行動のコントロール', scale:FREQ, sclass:'n4', count:true,
+        hint:'', items:[
+          'ささいなことでイライラしたり、かっとなりやすい',
+          '思いどおりにならないと、つい反発したり言い返してしまう',
+        ] },
+    ]
+  },
+  {
+    no:'PART 5', title:'いまの生活への影響と、経過', desc:'機能障害（DSMの必須要件）と、発症時期・複数場面の確認',
+    sections:[
+      { id:'impair', group:'IMPAIRMENT', cond:'影響', name:'どれくらい困っているか', scale:IMP, sclass:'n4', count:false,
+        hint:'それぞれの場面で、いまどれくらい困っているかを選んでください。',
+        items:[
+          '仕事や学業（こなす・続ける・成果を出す）',
+          '家事・段取り、お金や予定の管理',
+          '家族やパートナーとの関係',
+          '友人・職場など、まわりの人との関係',
+          '自分への自信・気持ちの安定',
+        ] },
+      { id:'course', group:'COURSE', cond:'経過', name:'特性の経過', scale:YN, sclass:'n3', count:false,
+        hint:'診断では「いつから」「どの範囲で」みられるかが重視されます。',
+        items:[
+          'これらの特性のいくつかは、子どもの頃（おおむね12歳以前）からあった',
+          'これらの特性は、ひとつの場面だけでなく、複数の場面（家庭・職場・学校・友人関係など）でみられる',
+        ] },
+    ]
+  },
+];
+
+// 強み（割合が一定以上のとき提示）── パンフレットより
+const STRENGTHS = {
+  'adhd-inatt':  ['一つのことへの過集中', '好奇心が旺盛', '発想力・創造性'],
+  'adhd-hyper':  ['行動力・決断力', 'エネルギッシュ', '直観力にすぐれる'],
+  'asd-social':  ['正直で素直', '感情に左右されにくい', '誠実なやり取り'],
+  'asd-rigid':   ['ルールをきちんと守る', '粘り強さ', '正確で安定した作業', '専門分野の深い知識'],
+  'asd-sensory': ['細かな違いに気づける', '繊細な感性'],
+};
+
+// 全セクションをフラットに
+const SECTIONS = PARTS.flatMap((p) => p.sections);
+const TOTAL = SECTIONS.reduce((s, sec) => s + sec.items.length, 0);
+
+// ── フォーム描画 ──
+const form = document.getElementById('checkForm');
+let qIndex = 0;
+PARTS.forEach((part) => {
+  const div = document.createElement('div');
+  div.className = 'part-divider';
+  div.innerHTML = '<div class="p-no">' + part.no + '</div><div class="p-t">' + part.title + '</div><div class="p-d">' + part.desc + '</div>';
+  form.appendChild(div);
+
+  part.sections.forEach((sec) => {
+    const secEl = document.createElement('div');
+    secEl.className = 'q-section';
+    secEl.innerHTML =
+      '<div class="q-section-head"><span class="cond">' + sec.cond + '</span><span class="name">' + sec.name + '</span></div>' +
+      (sec.hint ? '<p class="q-hint">' + sec.hint + '</p>' : '');
+    sec.items.forEach((text, i) => {
+      qIndex++;
+      const name = sec.id + '_' + i;
+      const item = document.createElement('div');
+      item.className = 'q-item';
+      let scale = '<div class="scale ' + sec.sclass + '">';
+      sec.scale.forEach((s) => {
+        scale += '<label><input type="radio" name="' + name + '" value="' + s.v + '">' +
+          '<span class="dot"></span><span class="lbl">' + s.label + '</span></label>';
+      });
+      scale += '</div>';
+      item.innerHTML = '<p class="q-text"><span class="num">Q' + qIndex + '</span>' + text + '</p>' + scale;
+      secEl.appendChild(item);
+    });
+    form.appendChild(secEl);
+  });
+});
+
+// ── 進捗 ──
+const progressFill = document.getElementById('progressFill');
+const progressText = document.getElementById('progressText');
+function answeredCount() { return new Set(Array.from(form.querySelectorAll('input:checked')).map((el) => el.name)).size; }
+function updateProgress() {
+  const n = answeredCount();
+  progressFill.style.width = (n / TOTAL * 100) + '%';
+  progressText.textContent = n + ' / ' + TOTAL + ' 問';
+  document.getElementById('submitWarn').textContent = '';
+}
+form.addEventListener('change', updateProgress);
+
+// ── 値の取得 ──
+function rawVal(sec, i) {
+  const el = form.querySelector('input[name="' + sec.id + '_' + i + '"]:checked');
+  return el ? el.value : null;
+}
+function numVal(sec, i) { const v = rawVal(sec, i); return v == null ? 0 : Number(v); }
+
+// 数値スケール（FREQ/DEG/IMP）のセクション集計
+function sectionScore(sec) {
+  let sum = 0, cnt = 0;
+  sec.items.forEach((_, i) => {
+    const v = numVal(sec, i);
+    sum += v;
+    if (v >= 2) cnt++; // 「しばしば／かなり」以上を症状該当としてカウント
+  });
+  const max = sec.items.length * 3;
+  return { sum, max, pct: Math.round(sum / max * 100), count: cnt, n: sec.items.length };
+}
+function groupPct(group) {
+  let sum = 0, max = 0;
+  SECTIONS.filter((s) => s.group === group).forEach((sec) => { const sc = sectionScore(sec); sum += sc.sum; max += sc.max; });
+  return max ? Math.round(sum / max * 100) : 0;
+}
+
+// ── 送信 ──
+document.getElementById('submitBtn').addEventListener('click', () => {
+  const n = answeredCount();
+  if (n < TOTAL) {
+    document.getElementById('submitWarn').textContent = 'あと ' + (TOTAL - n) + ' 問、答えてください。';
+    for (const sec of SECTIONS) {
+      for (let i = 0; i < sec.items.length; i++) {
+        if (!rawVal(sec, i)) {
+          const el = form.querySelector('input[name="' + sec.id + '_' + i + '"]').closest('.q-item');
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          el.style.background = '#FDECEA';
+          setTimeout(() => { el.style.background = ''; }, 1600);
+          return;
+        }
+      }
+    }
+    return;
+  }
+  showResult();
+});
+
+function levelOf(pct) {
+  if (pct < 25) return { i:0, label:'特性はほとんど目立ちません' };
+  if (pct < 45) return { i:1, label:'少し傾向がみられます（グレーゾーンの入口）' };
+  if (pct < 65) return { i:2, label:'グレーゾーン〜傾向がやや強めです' };
+  return { i:3, label:'特性が強めにみられます' };
+}
+
+const CONDS = [
+  { key:'ADHD', full:'ADHD（注意欠如多動症）の傾向', secs:['adhd-inatt','adhd-hyper'] },
+  { key:'ASD',  full:'ASD（自閉スペクトラム症）の傾向', secs:['asd-social','asd-rigid','asd-sensory'] },
+];
+
+function showResult() {
+  // ── ゲージ＋臨床的読み取り ──
+  const gaugesEl = document.getElementById('gauges');
+  gaugesEl.innerHTML = '';
+  CONDS.forEach((cond) => {
+    const pct = groupPct(cond.key);
+    const level = levelOf(pct);
+    let readoutRows = '', verdict = '';
+
+    if (cond.key === 'ADHD') {
+      const ina = sectionScore(SECTIONS.find((s) => s.id === 'adhd-inatt'));
+      const hyp = sectionScore(SECTIONS.find((s) => s.id === 'adhd-hyper'));
+      readoutRows =
+        '<div class="row"><span class="k">不注意の症状（しばしば以上）</span><span class="v">' + ina.count + ' / 9 <small>目安6</small></span></div>' +
+        '<div class="row"><span class="k">多動・衝動性の症状（しばしば以上）</span><span class="v">' + hyp.count + ' / 9 <small>目安6</small></span></div>';
+      let t;
+      if (ina.count >= 6 && hyp.count >= 6) t = '不注意・多動衝動の<strong>両方</strong>が目安（6項目）に達しています（混合に相当する項目数）。';
+      else if (ina.count >= 6) t = '<strong>不注意</strong>が目安（6項目）に達しています（不注意優勢に相当する項目数）。';
+      else if (hyp.count >= 6) t = '<strong>多動・衝動性</strong>が目安（6項目）に達しています（多動・衝動性優勢に相当する項目数）。';
+      else if (ina.count >= 3 || hyp.count >= 3) t = '目安（6項目）には届きませんが、いくつかの項目が当てはまる<strong>グレーゾーン</strong>です。';
+      else t = '症状としてカウントされる項目は少なめでした。';
+      verdict = '<div class="verdict">📌 ' + t + '<br><span style="font-weight:400;font-size:0.82rem;color:var(--ink-3);">※DSM-5では各領域6項目以上が一つの目安。これは参考値で、診断ではありません。</span></div>';
+    } else {
+      const soc = sectionScore(SECTIONS.find((s) => s.id === 'asd-social'));
+      const rig = sectionScore(SECTIONS.find((s) => s.id === 'asd-rigid'));
+      const sen = sectionScore(SECTIONS.find((s) => s.id === 'asd-sensory'));
+      readoutRows =
+        '<div class="row"><span class="k">社会的コミュニケーション（かなり以上）</span><span class="v">' + soc.count + ' / ' + soc.n + '</span></div>' +
+        '<div class="row"><span class="k">こだわり・反復（かなり以上）</span><span class="v">' + rig.count + ' / ' + rig.n + '</span></div>' +
+        '<div class="row"><span class="k">感覚（かなり以上）</span><span class="v">' + sen.count + ' / ' + sen.n + '</span></div>';
+      const socStrong = soc.count >= 3, rrbStrong = (rig.count + sen.count) >= 2;
+      let t;
+      if (socStrong && rrbStrong) t = '<strong>対人・コミュニケーション</strong>と<strong>こだわり・感覚</strong>の両領域に、まとまった特性がみられます。';
+      else if (socStrong || rrbStrong) t = 'いずれかの領域に特性がみられます。ASDは2つの領域（対人面と、こだわり・感覚）の両方で考えます。';
+      else t = '各領域とも、強く当てはまる項目は少なめでした。';
+      verdict = '<div class="verdict">📌 ' + t + '<br><span style="font-weight:400;font-size:0.82rem;color:var(--ink-3);">※ASDは「社会的コミュニケーション」と「限定的・反復的な行動／感覚」の2領域で評価します。これは参考値で、診断ではありません。</span></div>';
+    }
+
+    const g = document.createElement('div');
+    g.className = 'gauge';
+    g.innerHTML =
+      '<div class="gauge-name"><span class="cond">' + cond.key + '</span><span class="t">' + cond.full + '</span></div>' +
+      '<div class="gauge-meter">' +
+        '<div class="gauge-track"></div>' +
+        '<div class="gauge-zones"><span></span><span></span><span></span><span></span></div>' +
+        '<div class="gauge-pointer" style="left:0%"><span class="you">あなた</span><span class="pin"></span></div>' +
+        '<div class="gauge-pct" style="left:0%">' + pct + '%</div>' +
+      '</div>' +
+      '<div class="gauge-labels"><span>目立たない</span><span>グレーゾーン入口</span><span>やや強め</span><span>強め</span></div>' +
+      '<div class="gauge-verdict">' + level.label + '</div>' +
+      '<div class="readout"><div class="rh">DSM-5 に基づく目安（参考値）</div>' + readoutRows + verdict + '</div>';
+    gaugesEl.appendChild(g);
+    requestAnimationFrame(() => {
+      g.querySelector('.gauge-pointer').style.left = pct + '%';
+      g.querySelector('.gauge-pct').style.left = pct + '%';
+    });
+  });
+
+  // ── サブスケールバー（ADHD・ASD領域）──
+  const subEl = document.getElementById('subbars');
+  subEl.innerHTML = '';
+  SECTIONS.filter((s) => s.group === 'ADHD' || s.group === 'ASD').forEach((sec) => {
+    const sc = sectionScore(sec);
+    const bar = document.createElement('div');
+    bar.className = 'subbar';
+    bar.innerHTML =
+      '<div class="subbar-head"><span>' + sec.cond + '：' + sec.name + '</span><span class="pct">' + sc.pct + '%</span></div>' +
+      '<div class="subbar-track"><div class="subbar-fill" style="width:0%"></div></div>';
+    subEl.appendChild(bar);
+    requestAnimationFrame(() => { bar.querySelector('.subbar-fill').style.width = sc.pct + '%'; });
+  });
+
+  // ── 併存スクリーニング ──
+  const comoEl = document.getElementById('comorbid');
+  comoEl.innerHTML = '';
+  [['co-anx','不安','不安・心配の感じやすさ'],['co-dep','気分の落ち込み','自己否定感・抑うつ'],['co-emo','感情の波','イライラ・反発しやすさ']].forEach(([id,nm,desc]) => {
+    const sc = sectionScore(SECTIONS.find((s) => s.id === id));
+    const lv = sc.pct < 25 ? 0 : sc.pct < 50 ? 1 : sc.pct < 75 ? 2 : 3;
+    const txt = ['目立たない','少しあり','中くらい','強め'][lv];
+    const row = document.createElement('div');
+    row.className = 'levelrow';
+    row.innerHTML = '<div><div class="lname">' + nm + '</div><div class="ldesc">' + desc + '</div></div><span class="pill l' + lv + '">' + txt + '</span>';
+    comoEl.appendChild(row);
+  });
+
+  // ── 機能障害 ──
+  const impSec = SECTIONS.find((s) => s.id === 'impair');
+  let impSum = 0;
+  impSec.items.forEach((_, i) => { impSum += numVal(impSec, i); });
+  const impAvg = impSum / impSec.items.length; // 0〜3
+  const impLevel = impAvg < 0.5 ? 0 : impAvg < 1.2 ? 1 : impAvg < 2.0 ? 2 : 3;
+  const impEl = document.getElementById('impairment');
+  impEl.innerHTML = '';
+  impSec.items.forEach((txt, i) => {
+    const v = numVal(impSec, i);
+    const txt2 = ['問題ない','少し困る','かなり困る','とても困る'][v];
+    const row = document.createElement('div');
+    row.className = 'levelrow';
+    row.innerHTML = '<div class="lname" style="font-weight:500;font-size:0.88rem;">' + txt + '</div><span class="pill l' + v + '">' + txt2 + '</span>';
+    impEl.appendChild(row);
+  });
+  const impMsg = [
+    'いまのところ、生活への支障は大きくないようです。特性があっても環境と合っていれば、支障は小さく保てます。',
+    '一部の場面で、多少の困りごとがあるようです。困っている場面に的をしぼって工夫すると、負担が軽くなります。',
+    'いくつかの場面で、はっきりとした困りごとがあるようです。特性と環境のミスマッチが起きているかもしれません。相談を検討する価値があります。',
+    '生活の複数の場面で、大きな困りごとを抱えているようです。一人で抱えず、早めに専門機関に相談することをおすすめします。',
+  ][impLevel];
+  document.getElementById('impairNote').innerHTML = '👉 ' + impMsg;
+
+  // ── 経過 ──
+  const courseSec = SECTIONS.find((s) => s.id === 'course');
+  const onset = rawVal(courseSec, 0);    // 12歳以前から
+  const cross = rawVal(courseSec, 1);    // 複数場面
+  const yn = (v) => v === 'yes' ? 'はい' : v === 'no' ? 'いいえ' : 'わからない';
+  let courseMsg = '<div class="readout" style="background:#fff;margin-top:0;margin-bottom:10px;"><div class="row"><span class="k">子どもの頃（12歳以前）からあった</span><span class="v">' + yn(onset) + '</span></div><div class="row"><span class="k">複数の場面でみられる</span><span class="v">' + yn(cross) + '</span></div></div>';
+  if (onset === 'yes' && cross === 'yes') {
+    courseMsg += '<p style="margin:0;">「子どもの頃から」「複数の場面で」みられるという回答は、DSMが重視する要件（ADHDは12歳以前から／いくつかの場面で）に近いものです。<strong>ただし、これだけで診断にはなりません。</strong></p>';
+  } else if (onset === 'no') {
+    courseMsg += '<p style="margin:0;">子どもの頃には目立たなかった場合、ADHDの診断要件（12歳以前からの症状）には当てはまりにくいことがあります。近年のストレス・環境変化・他の要因が影響している可能性もあるため、気になる場合は専門家に相談を。なおASDは生まれつきの特性で、振り返ると幼少期から徴候があることが多いとされます。</p>';
+  } else {
+    courseMsg += '<p style="margin:0;">経過については「わからない」も自然なことです。可能なら、子どもの頃の様子を知る家族に聞いてみると、自己理解の手がかりになります。</p>';
+  }
+  document.getElementById('courseNote').innerHTML = courseMsg;
+
+  // ── まとめ ──
+  const adhdPct = groupPct('ADHD'), asdPct = groupPct('ASD');
+  let msg = '';
+  if (adhdPct < 25 && asdPct < 25) {
+    msg = '<p>今回のチェックでは、ADHD・ASDいずれの傾向も強くは出ませんでした。それでも困りごとがあるなら、不安や気分、環境・体調など別の要因が関わっているかもしれません。下の工夫やセルフケアも役立ちます。</p>';
+  } else {
+    const high = adhdPct >= asdPct ? 'ADHD' : 'ASD';
+    msg = '<p>あなたの場合、とくに<strong>' + high + 'の傾向</strong>が相対的に強めに出ています。';
+    if (Math.abs(adhdPct - asdPct) <= 12 && adhdPct >= 25 && asdPct >= 25) msg += 'ADHDとASDは重なって現れることもよくあり、あなたは両方の傾向が近い値です。';
+    if (impLevel >= 2) msg += 'そして<strong>いま生活への支障が出ている</strong>ようなので、一度専門機関に相談すると、対処の選択肢が広がります。';
+    else msg += '生活への支障が大きくなければ、まずは「自分にはこういう傾向がある」と知り、合う環境・工夫を増やしていくことが出発点になります。';
+    msg += '</p>';
+  }
+  // 併存が高ければ追記
+  const coMax = Math.max(groupPct('COMORBID'), sectionScore(SECTIONS.find(s=>s.id==='co-dep')).pct, sectionScore(SECTIONS.find(s=>s.id==='co-anx')).pct);
+  if (coMax >= 50) msg += '<p style="margin-top:10px;">あわせて、<strong>不安や気分の落ち込み</strong>もやや強めに出ています。これは特性そのものより「生きづらさ」のサインのことがあり、ケアの対象になります。つらさが続くときは、遠慮なく相談してください。</p>';
+  document.getElementById('interpretation').innerHTML = msg;
+
+  // ── 強み ──
+  const chipsEl = document.getElementById('strengthChips');
+  chipsEl.innerHTML = '';
+  const picked = new Set();
+  SECTIONS.filter((s) => STRENGTHS[s.id]).forEach((sec) => { if (sectionScore(sec).pct >= 35) STRENGTHS[sec.id].forEach((s) => picked.add(s)); });
+  if (picked.size === 0) ['好奇心が旺盛','誠実なやり取り','細かな違いに気づける','粘り強さ'].forEach((s) => picked.add(s));
+  picked.forEach((s) => { const c = document.createElement('span'); c.className = 'chip'; c.textContent = s; chipsEl.appendChild(c); });
+
+  const result = document.getElementById('result');
+  result.style.display = 'block';
+  result.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+</script>
+</body>
+</html>
