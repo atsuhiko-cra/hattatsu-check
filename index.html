@@ -88,6 +88,26 @@ p.lead { font-size: 1.0rem; line-height: 2.1; color: var(--ink-2); }
 .scale label:has(input:checked) { border-color: var(--navy); background: var(--tint); }
 .scale input:focus-visible + .dot { outline: 2px solid var(--cta-2); outline-offset: 2px; }
 
+/* 体験型ミニ課題 */
+.imagine-task { border: 1px solid var(--navy-2); border-radius: 12px; background: var(--tint); padding: 20px 20px 22px; margin: 28px 0 8px; }
+.imagine-task .it-tag { display:inline-block; font-size:0.62rem; font-weight:700; letter-spacing:0.08em; background: var(--cta); color: var(--cta-ink); border-radius:100px; padding:3px 11px; margin-bottom:10px; }
+.imagine-task .it-ttl { font-family: var(--font-serif); font-weight:700; font-size:1.1rem; margin:0 0 8px; }
+.imagine-task .it-desc { font-size:0.86rem; color: var(--ink-2); line-height:1.85; margin:0 0 6px; }
+.iw { background: var(--white); border:1px solid var(--border); border-radius:10px; padding:14px 16px; margin:14px 0; }
+.iw-head { display:flex; align-items:baseline; gap:10px; margin-bottom:8px; flex-wrap:wrap; }
+.iw-head .iw-type { font-size:0.66rem; font-weight:700; color: var(--cta-2); background:#fff; border:1px solid var(--cta); border-radius:100px; padding:2px 9px; }
+.iw-head .iw-word { font-family: var(--font-serif); font-weight:700; font-size:1.35rem; color: var(--navy); }
+.iw textarea { width:100%; min-height:58px; resize:vertical; border:1px solid var(--border); border-radius:8px; padding:9px 11px; font-family: var(--font-sans); font-size:0.9rem; line-height:1.7; color: var(--ink); background: var(--bg-2); }
+.iw textarea:focus { outline:2px solid var(--cta-2); outline-offset:1px; border-color: var(--navy); }
+.iw-rate { display:grid; gap:6px; margin-top:10px; }
+.iw-rate label { display:flex; align-items:center; gap:9px; cursor:pointer; border:1px solid var(--border); border-radius:8px; padding:8px 12px; font-size:0.82rem; font-weight:700; color: var(--ink-2); background:#fff; transition:all .15s ease; }
+.iw-rate label:hover { border-color: var(--navy); }
+.iw-rate label:has(input:checked) { border-color: var(--navy); background: var(--tint); color: var(--ink); }
+.iw-rate input { position:absolute; opacity:0; width:0; height:0; }
+.iw-rate .dot { width:14px; height:14px; border-radius:50%; border:2px solid var(--border); background:#fff; flex:none; }
+.iw-rate input:checked + .dot { border-color: var(--navy); background: var(--navy); }
+.iw-rate input:focus-visible + .dot { outline:2px solid var(--cta-2); outline-offset:2px; }
+
 .progress-bar { position: sticky; top: 0; z-index: 20; background: var(--bg); padding: 12px 0 10px; border-bottom: 1px solid var(--border-2); }
 .progress-track { height: 8px; border-radius: 4px; background: var(--border-2); overflow: hidden; }
 .progress-fill { height: 100%; width: 0; background: var(--navy); transition: width 0.3s ease; }
@@ -236,7 +256,7 @@ footer { background: var(--dark); color: #B9C4D4; padding: 30px 0; font-size: 0.
 <!-- チェック本体 -->
 <section class="section">
   <div class="wrap">
-    <p class="block-label">くわしいセルフチェック（全54問・約8分）</p>
+    <p class="block-label">くわしいセルフチェック（全60問・約9分）</p>
     <h2 class="head">最近6か月ごろの、<br>あなたの「いつもの状態」で答えてください</h2>
     <p class="lead" style="font-size:0.92rem;">
       自分自身について、または身近な人を思い浮かべて答えてもかまいません。正解はありません。良い・悪いで判断せず、直感で選んでください。
@@ -250,10 +270,12 @@ footer { background: var(--dark); color: #B9C4D4; padding: 30px 0; font-size: 0.
 
     <div class="progress-bar">
       <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
-      <div class="progress-text" id="progressText">0 / 54 問</div>
+      <div class="progress-text" id="progressText">0 / 60 問</div>
     </div>
 
     <form id="checkForm"></form>
+
+    <div class="imagine-task" id="imagineTask"></div>
 
     <button class="btn-primary" id="submitBtn" type="button">結果を見る</button>
     <p class="submit-warn" id="submitWarn"></p>
@@ -278,6 +300,12 @@ footer { background: var(--dark); color: #B9C4D4; padding: 30px 0; font-size: 0.
       <p class="ttl">📊 領域ごとの傾向</p>
       <p style="font-size:0.86rem;color:var(--ink-2);margin:0 0 6px;">同じADHD・ASDでも、どの領域が強いかは人それぞれです。</p>
       <div class="subbars" id="subbars"></div>
+    </div>
+
+    <div class="card" id="imagineResultCard" style="display:none;">
+      <p class="ttl">🎴 言葉からイメージを広げる課題（体験型）</p>
+      <p style="font-size:0.86rem;color:var(--ink-2);margin:0 0 8px;">提示された言葉に、どれだけ情景・体験・物語を思い描けたか（自己評価）です。自己回答式の設問では出にくい特性を、実際の反応から補うものです。正解・不正解はありません。</p>
+      <div id="imagineResult"></div>
     </div>
 
     <div class="card">
@@ -447,6 +475,16 @@ const PARTS = [
           '同じ動きや言葉を繰り返す、貧乏ゆすりや手・体の動きが出やすい',
           '物事の全体像をつかむのに時間がかかる（細部にはよく気づく）',
         ] },
+      { id:'asd-imagine', group:'ASD', cond:'ASD', name:'想像・イメージ（言葉から世界を広げる）', scale:DEG, sclass:'n4', count:true,
+        hint:'言葉から情景や物語、自分の体験を思い描く力に関する項目です。困っているかどうかではなく、「頭の中での起こりやすさ」で選んでください。',
+        items:[
+          '知らない言葉や抽象的な言葉について「どんなイメージ？」と聞かれると、何も浮かばず固まってしまう',
+          'よく知っている言葉なら経験を交えて話せるが、馴染みのない言葉だと途端に何も出てこない',
+          '言葉を聞いても、意味は分かるが、情景・色・音・自分の体験まではあまり広がらない',
+          '確信が持てないことは口に出しにくく、「とりあえず適当に」答えるのが苦手だ',
+          '単語やお題から連想を広げて、雑談的にふくらませて話すのは苦手だ',
+          '物語や詩を読んでも、書かれている字面以上にはイメージが広がりにくい',
+        ] },
       { id:'asd-sensory', group:'ASD', cond:'ASD', name:'感覚（過敏・鈍感）', scale:DEG, sclass:'n4', count:true,
         hint:'音・光・におい・手先など、感覚に関する項目です。',
         items:[
@@ -508,6 +546,7 @@ const STRENGTHS = {
   'adhd-hyper':  ['行動力・決断力', 'エネルギッシュ', '直観力にすぐれる'],
   'asd-social':  ['正直で素直', '感情に左右されにくい', '誠実なやり取り'],
   'asd-rigid':   ['ルールをきちんと守る', '粘り強さ', '正確で安定した作業', '専門分野の深い知識'],
+  'asd-imagine': ['言葉を正確に受け取る', '事実に忠実', '曖昧な表現に流されない'],
   'asd-sensory': ['細かな違いに気づける', '繊細な感性'],
 };
 
@@ -547,6 +586,66 @@ PARTS.forEach((part) => {
     form.appendChild(secEl);
   });
 });
+
+// ── 体験型ミニ課題（任意・スコアには「補足」として反映） ──
+const IMAGINE_TASK = {
+  words: [
+    { w:'夕焼け',     type:'身近な言葉',       tier:'familiar' },
+    { w:'夏祭り',     type:'身近な言葉',       tier:'familiar' },
+    { w:'自由',       type:'抽象的な言葉',     tier:'abstract' },
+    { w:'葛藤',       type:'抽象的な言葉',     tier:'abstract' },
+    { w:'呉越同舟',   type:'なじみの薄い熟語', tier:'rare' },
+    { w:'換骨奪胎',   type:'なじみの薄い熟語', tier:'rare' },
+  ],
+  rating: [
+    { v:0,  label:'すぐに、いくつも思い浮かんだ' },
+    { v:1,  label:'1つだけ／辞書的な意味だけ浮かんだ' },
+    { v:2,  label:'意味は分かるが、イメージは広がらなかった' },
+    { v:3,  label:'何も浮かばず、詰まってしまった' },
+    { v:'x', label:'この言葉を知らなかった' },
+  ],
+};
+(function renderImagineTask() {
+  const el = document.getElementById('imagineTask');
+  let html =
+    '<span class="it-tag">任意 ── 答えなくても結果は出ます</span>' +
+    '<p class="it-ttl">言葉から、どんなイメージが浮かびますか？</p>' +
+    '<p class="it-desc">下の言葉を見て、思い浮かぶ<strong>情景・色・音・自分の体験・物語</strong>を、思いつくまま自由に書いてみてください（各30〜60秒・空欄でもOK）。書き終えたら、そのときの感覚に一番近いものを選んでください。<br>これは心理検査で行われる「言葉からイメージを広げる課題」を、ごく簡易にしたものです。</p>';
+  IMAGINE_TASK.words.forEach((it, wi) => {
+    html += '<div class="iw"><div class="iw-head"><span class="iw-type">' + it.type + '</span><span class="iw-word">' + it.w + '</span></div>' +
+      '<textarea id="iw_text_' + wi + '" placeholder="例）情景、色、音、におい、思い出す場面、自分の体験…"></textarea>' +
+      '<div class="iw-rate">';
+    IMAGINE_TASK.rating.forEach((r) => {
+      html += '<label><input type="radio" name="iw_rate_' + wi + '" value="' + r.v + '"><span class="dot"></span><span>' + r.label + '</span></label>';
+    });
+    html += '</div></div>';
+  });
+  el.innerHTML = html;
+})();
+function imagineResult() {
+  // 各語の自己評価を集計（'x'＝言葉を知らなかった、未回答は除外）
+  const rows = [];
+  let sum = 0, n = 0, unknown = 0;
+  IMAGINE_TASK.words.forEach((it, wi) => {
+    const el = document.querySelector('input[name="iw_rate_' + wi + '"]:checked');
+    if (!el) { rows.push({ ...it, v:null, label:'（未回答）' }); return; }
+    const r = IMAGINE_TASK.rating.find((x) => String(x.v) === el.value);
+    if (el.value === 'x') { unknown++; rows.push({ ...it, v:'x', label:r.label }); return; }
+    const v = Number(el.value);
+    sum += v; n++;
+    rows.push({ ...it, v, label:r.label });
+  });
+  if (n === 0 && unknown === 0) return null; // 完全未回答なら表示しない
+  const pct = n ? Math.round(sum / (n * 3) * 100) : null; // 高いほど「広がりにくい」
+  // 落差：身近な言葉ティアの平均 と なじみの薄い熟語ティアの平均 の差
+  const tierAvg = (tier) => {
+    const xs = rows.filter((r) => r.tier === tier && typeof r.v === 'number').map((r) => r.v);
+    return xs.length ? xs.reduce((s, x) => s + x, 0) / xs.length : null;
+  };
+  const fam = tierAvg('familiar'), rare = tierAvg('rare');
+  const gap = (fam !== null && rare !== null) ? (rare - fam) : null;
+  return { rows, pct, n, unknown, gap };
+}
 
 // ── 進捗 ──
 const progressFill = document.getElementById('progressFill');
@@ -614,7 +713,7 @@ function levelOf(pct) {
 
 const CONDS = [
   { key:'ADHD', full:'ADHD（注意欠如多動症）の傾向', secs:['adhd-inatt','adhd-hyper'] },
-  { key:'ASD',  full:'ASD（自閉スペクトラム症）の傾向', secs:['asd-social','asd-rigid','asd-sensory'] },
+  { key:'ASD',  full:'ASD（自閉スペクトラム症）の傾向', secs:['asd-social','asd-rigid','asd-imagine','asd-sensory'] },
 ];
 
 function showResult() {
@@ -642,16 +741,19 @@ function showResult() {
     } else {
       const soc = sectionScore(SECTIONS.find((s) => s.id === 'asd-social'));
       const rig = sectionScore(SECTIONS.find((s) => s.id === 'asd-rigid'));
+      const img = sectionScore(SECTIONS.find((s) => s.id === 'asd-imagine'));
       const sen = sectionScore(SECTIONS.find((s) => s.id === 'asd-sensory'));
       readoutRows =
         '<div class="row"><span class="k">社会的コミュニケーション（かなり以上）</span><span class="v">' + soc.count + ' / ' + soc.n + '</span></div>' +
         '<div class="row"><span class="k">こだわり・反復（かなり以上）</span><span class="v">' + rig.count + ' / ' + rig.n + '</span></div>' +
+        '<div class="row"><span class="k">想像・イメージ（かなり以上）</span><span class="v">' + img.count + ' / ' + img.n + '</span></div>' +
         '<div class="row"><span class="k">感覚（かなり以上）</span><span class="v">' + sen.count + ' / ' + sen.n + '</span></div>';
-      const socStrong = soc.count >= 3, rrbStrong = (rig.count + sen.count) >= 2;
+      const socStrong = soc.count >= 3, rrbStrong = (rig.count + img.count + sen.count) >= 3, imgStrong = img.count >= 3;
       let t;
-      if (socStrong && rrbStrong) t = '<strong>対人・コミュニケーション</strong>と<strong>こだわり・感覚</strong>の両領域に、まとまった特性がみられます。';
-      else if (socStrong || rrbStrong) t = 'いずれかの領域に特性がみられます。ASDは2つの領域（対人面と、こだわり・感覚）の両方で考えます。';
+      if (socStrong && rrbStrong) t = '<strong>対人・コミュニケーション</strong>と<strong>こだわり・想像・感覚</strong>の両領域に、まとまった特性がみられます。';
+      else if (socStrong || rrbStrong) t = 'いずれかの領域に特性がみられます。ASDは2つの領域（対人面と、こだわり・想像・感覚）の両方で考えます。';
       else t = '各領域とも、強く当てはまる項目は少なめでした。';
+      if (imgStrong) t += '<br>とくに<strong>「言葉から情景や自分の体験を思い描く（想像・イメージ）」</strong>に、まとまった特性がみられます。自己回答式では出にくい一方、心理検査（単語・四字熟語からイメージを語る課題など）で傾向として現れやすい部分です。';
       verdict = '<div class="verdict">📌 ' + t + '<br><span style="font-weight:400;font-size:0.82rem;color:var(--ink-3);">※ASDは「社会的コミュニケーション」と「限定的・反復的な行動／感覚」の2領域で評価します。これは参考値で、診断ではありません。</span></div>';
     }
 
@@ -688,6 +790,42 @@ function showResult() {
     subEl.appendChild(bar);
     requestAnimationFrame(() => { bar.querySelector('.subbar-fill').style.width = sc.pct + '%'; });
   });
+
+  // ── 体験型ミニ課題の結果（任意） ──
+  const imgRes = imagineResult();
+  const imgCard = document.getElementById('imagineResultCard');
+  if (imgRes) {
+    imgCard.style.display = 'block';
+    let rowsHtml = '<div class="readout" style="background:#fff;margin-top:0;">';
+    imgRes.rows.forEach((r) => {
+      const dim = r.v === null ? 'color:var(--ink-3);' : '';
+      rowsHtml += '<div class="row"><span class="k"><strong>' + r.w + '</strong><small style="color:var(--ink-3);font-weight:400;">（' + r.type + '）</small></span><span class="v" style="' + dim + '">' + r.label + '</span></div>';
+    });
+    rowsHtml += '</div>';
+    let note = '';
+    if (imgRes.pct !== null) {
+      const lv = imgRes.pct < 35 ? 0 : imgRes.pct < 60 ? 1 : 2;
+      note += '<div class="subbar" style="margin:14px 0 4px;"><div class="subbar-head"><span>イメージの広がりにくさ（自己評価）</span><span class="pct">' + imgRes.pct + '%</span></div><div class="subbar-track"><div class="subbar-fill" style="width:0%"></div></div></div>';
+      const msg = [
+        '言葉から情景や体験を思い描く力は、スムーズに働いているようです。',
+        '言葉によっては、イメージが広がりにくいことがあるようです。',
+        '言葉からイメージや物語を広げる場面で、詰まりやすい傾向がうかがえます。これは自己回答式の設問では出にくく、心理検査（単語・四字熟語からイメージを語る課題など）で傾向として現れやすい部分です。',
+      ][lv];
+      note += '<p class="readout verdict" style="margin-top:6px;">📌 ' + msg + '</p>';
+    }
+    if (imgRes.gap !== null && imgRes.gap >= 2) {
+      note += '<p style="font-size:0.88rem;color:var(--ink-2);line-height:1.85;margin:8px 0 0;">👉 <strong>身近な言葉（夕焼け・夏祭りなど）ではイメージできても、なじみの薄い熟語（呉越同舟・換骨奪胎など）になると急に出てこない</strong>——という落差がみられました。手がかり（自分の経験）が少ない言葉ほど想像を広げにくいのは、ASDの言語・イメージ特性として知られるパターンです。</p>';
+    }
+    if (imgRes.unknown >= 1) {
+      note += '<p style="font-size:0.84rem;color:var(--ink-3);line-height:1.8;margin:8px 0 0;">※「知らなかった」言葉があったのは自然なことです。知識の有無そのものより、知っている言葉でイメージがどれだけ広がるかが手がかりになります。</p>';
+    }
+    note += '<p style="font-size:0.82rem;color:var(--ink-3);line-height:1.8;margin:10px 0 0;">この課題は自己採点による<strong>簡易な目安</strong>です。本来は心理士が「詰まり方」や「語りの広がり」を観察して評価するもので、正式な検査の代わりにはなりません。</p>';
+    document.getElementById('imagineResult').innerHTML = rowsHtml + note;
+    const f = imgCard.querySelector('.subbar-fill');
+    if (f) requestAnimationFrame(() => { f.style.width = imgRes.pct + '%'; });
+  } else {
+    imgCard.style.display = 'none';
+  }
 
   // ── 併存スクリーニング ──
   const comoEl = document.getElementById('comorbid');
