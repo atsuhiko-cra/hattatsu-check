@@ -731,22 +731,11 @@ const CONDS = [
   { key:'ASD',  full:'ASD（自閉スペクトラム症）の傾向', secs:['asd-social','asd-rigid','asd-imagine','asd-sensory'] },
 ];
 
-function shareText(impLevel, strengths) {
-  const pctLine = (sec) => '・' + sec.name + '：' + sectionScore(sec).pct + '%';
-  let s = '【発達特性セルフチェックの結果】\n';
-  CONDS.forEach((cond) => {
+function shareText() {
+  return '【発達特性セルフチェックの結果】\n' + CONDS.map((cond) => {
     const pct = groupPct(cond.key);
-    s += '■ ' + cond.key + 'の傾向：' + pct + '%\n' + levelOf(pct).label + '\n';
-    s += SECTIONS.filter((x) => x.group === cond.key).map(pctLine).join('\n') + '\n\n';
-  });
-  s += '■ 気分の状態\n';
-  s += [['co-anx','不安'],['co-dep','気分の落ち込み'],['co-emo','感情の波']].map(([id, nm]) => {
-    const pct = sectionScore(SECTIONS.find((x) => x.id === id)).pct;
-    return '・' + nm + '：' + ['目立たない','少しあり','中くらい','強め'][pct < 25 ? 0 : pct < 50 ? 1 : pct < 75 ? 2 : 3];
-  }).join('\n') + '\n\n';
-  s += '■ 生活への影響\n' + ['支障は大きくない','一部の場面で困りごとがある','いくつかの場面ではっきり困りごとがある','複数の場面で大きな困りごとがある'][impLevel] + '\n\n';
-  s += '■ 活かせそうな強み\n' + Array.from(strengths).join('、') + '\n\n';
-  return s + '※医学的な診断ではありません。';
+    return cond.key + 'の傾向：' + pct + '%（' + ['目立たない','グレーゾーン入口','やや強め','強め'][levelOf(pct).i] + '）';
+  }).join('\n');
 }
 
 /* ---------- Discordに貼るまとめ ---------- */
@@ -974,7 +963,7 @@ function showResult() {
 
   const result = document.getElementById('result');
   result.style.display = 'block';
-  setShare(shareText(impLevel, picked));
+  setShare(shareText());
   result.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 </script>
