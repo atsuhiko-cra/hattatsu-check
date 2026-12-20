@@ -195,6 +195,15 @@ footer { background: var(--dark); color: #B9C4D4; padding: 30px 0; font-size: 0.
   .card { padding: 20px 18px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+/* Discordに貼るまとめ */
+.share{border:2px solid var(--navy); border-radius:12px; background:var(--white); padding:22px 22px 20px; margin:30px 0;}
+.share-t{font-family:var(--font-sans); font-weight:700; font-size:1.25rem; line-height:1.5; margin:0 0 12px; color:var(--ink);}
+.share textarea{display:block; width:100%; border:1px solid var(--border); border-radius:8px; background:var(--bg-2); color:var(--ink);
+  font-family:var(--font-sans); font-size:1.05rem; line-height:1.85; padding:16px; resize:none; overflow:hidden; word-break:normal;}
+.share textarea:focus{outline:2px solid var(--cta-2); outline-offset:1px;}
+.share .btn-primary{margin:14px 0 0;}
+@media (max-width:480px){ .share{padding:18px 14px 16px;} }
+@media print{ .share{display:none;} }
 </style>
 </head>
 <body>
@@ -300,6 +309,12 @@ footer { background: var(--dark); color: #B9C4D4; padding: 30px 0; font-size: 0.
       <p class="ttl">📊 領域ごとの傾向</p>
       <p style="font-size:0.86rem;color:var(--ink-2);margin:0 0 6px;">同じADHD・ASDでも、どの領域が強いかは人それぞれです。</p>
       <div class="subbars" id="subbars"></div>
+    </div>
+
+    <div class="share">
+      <p class="share-t">Discordに貼るまとめ</p>
+      <textarea id="shareText" aria-label="Discordに貼るまとめ" spellcheck="false"></textarea>
+      <button class="btn-primary" id="shareCopy" type="button">まとめをコピーする</button>
     </div>
 
     <div class="card" id="imagineResultCard" style="display:none;">
@@ -716,6 +731,58 @@ const CONDS = [
   { key:'ASD',  full:'ASD（自閉スペクトラム症）の傾向', secs:['asd-social','asd-rigid','asd-imagine','asd-sensory'] },
 ];
 
+function shareText(impLevel, strengths) {
+  const pctLine = (sec) => '・' + sec.name + '：' + sectionScore(sec).pct + '%';
+  let s = '【発達特性セルフチェックの結果】\n';
+  CONDS.forEach((cond) => {
+    const pct = groupPct(cond.key);
+    s += '■ ' + cond.key + 'の傾向：' + pct + '%\n' + levelOf(pct).label + '\n';
+    s += SECTIONS.filter((x) => x.group === cond.key).map(pctLine).join('\n') + '\n\n';
+  });
+  s += '■ 気分の状態\n';
+  s += [['co-anx','不安'],['co-dep','気分の落ち込み'],['co-emo','感情の波']].map(([id, nm]) => {
+    const pct = sectionScore(SECTIONS.find((x) => x.id === id)).pct;
+    return '・' + nm + '：' + ['目立たない','少しあり','中くらい','強め'][pct < 25 ? 0 : pct < 50 ? 1 : pct < 75 ? 2 : 3];
+  }).join('\n') + '\n\n';
+  s += '■ 生活への影響\n' + ['支障は大きくない','一部の場面で困りごとがある','いくつかの場面ではっきり困りごとがある','複数の場面で大きな困りごとがある'][impLevel] + '\n\n';
+  s += '■ 活かせそうな強み\n' + Array.from(strengths).join('、') + '\n\n';
+  return s + '※医学的な診断ではありません。';
+}
+
+/* ---------- Discordに貼るまとめ ---------- */
+function fitShare(){
+  var ta = document.getElementById('shareText');
+  ta.style.height = 'auto';
+  ta.style.height = (ta.scrollHeight + 2) + 'px';
+}
+/* 結果の画面を表示したあとに呼ぶ（隠れていると高さが測れない） */
+function setShare(txt){
+  document.getElementById('shareText').value = txt;
+  fitShare();
+}
+(function(){
+  var ta = document.getElementById('shareText'), btn = document.getElementById('shareCopy');
+  var label = btn.textContent, timer;
+  function done(ok){
+    btn.textContent = ok ? 'コピーしました' : 'コピーできませんでした。文章を長押しして選んでください';
+    clearTimeout(timer);
+    timer = setTimeout(function(){ btn.textContent = label; }, 2500);
+  }
+  function oldWay(){
+    var ok = false;
+    try{ ta.focus(); ta.setSelectionRange(0, ta.value.length); ok = document.execCommand('copy'); }catch(e){}
+    done(ok);
+  }
+  btn.addEventListener('click', function(){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(ta.value).then(function(){ done(true); }, oldWay);
+    }else{ oldWay(); }
+  });
+  ta.addEventListener('input', fitShare);
+  window.addEventListener('resize', fitShare);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(fitShare);
+})();
+
 function showResult() {
   // ── ゲージ＋臨床的読み取り ──
   const gaugesEl = document.getElementById('gauges');
@@ -907,6 +974,7 @@ function showResult() {
 
   const result = document.getElementById('result');
   result.style.display = 'block';
+  setShare(shareText(impLevel, picked));
   result.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 </script>
