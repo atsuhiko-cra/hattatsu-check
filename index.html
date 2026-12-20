@@ -734,8 +734,9 @@ const CONDS = [
 function shareText() {
   return '【発達特性セルフチェックの結果】\n' + CONDS.map((cond) => {
     const pct = groupPct(cond.key);
-    return cond.key + 'の傾向：' + pct + '%（' + ['目立たない','グレーゾーン入口','やや強め','強め'][levelOf(pct).i] + '）';
-  }).join('\n');
+    return '■ ' + cond.key + 'の傾向：' + pct + '%\n' + levelOf(pct).label + '\n' +
+      SECTIONS.filter((x) => x.group === cond.key).map((x) => '・' + x.name + '：' + sectionScore(x).pct + '%').join('\n');
+  }).join('\n\n');
 }
 
 /* ---------- Discordに貼るまとめ ---------- */
